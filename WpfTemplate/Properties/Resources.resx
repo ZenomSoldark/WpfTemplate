@@ -114,4 +114,47 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Accent_Amber" xml:space="preserve"><value>琥珀色</value></data>
+  <data name="Accent_Blue" xml:space="preserve"><value>青</value></data>
+  <data name="Accent_Brown" xml:space="preserve"><value>茶色</value></data>
+  <data name="Accent_Cobalt" xml:space="preserve"><value>コバルトブルー</value></data>
+  <data name="Accent_Crimson" xml:space="preserve"><value>深紅</value></data>
+  <data name="Accent_Cyan" xml:space="preserve"><value>シアン</value></data>
+  <data name="Accent_Emerald" xml:space="preserve"><value>エメラルド</value></data>
+  <data name="Accent_Green" xml:space="preserve"><value>緑</value></data>
+  <data name="Accent_Indigo" xml:space="preserve"><value>藍色</value></data>
+  <data name="Accent_Lime" xml:space="preserve"><value>ライム</value></data>
+  <data name="Accent_Magenta" xml:space="preserve"><value>マゼンタ</value></data>
+  <data name="Accent_Mauve" xml:space="preserve"><value>モーブ</value></data>
+  <data name="Accent_Olive" xml:space="preserve"><value>オリーブ</value></data>
+  <data name="Accent_Orange" xml:space="preserve"><value>オレンジ</value></data>
+  <data name="Accent_Pink" xml:space="preserve"><value>ピンク</value></data>
+  <data name="Accent_Purple" xml:space="preserve"><value>紫</value></data>
+  <data name="Accent_Red" xml:space="preserve"><value>赤</value></data>
+  <data name="Accent_Sienna" xml:space="preserve"><value>シエナ</value></data>
+  <data name="Accent_Steel" xml:space="preserve"><value>スチールブルー</value></data>
+  <data name="Accent_Taupe" xml:space="preserve"><value>トープ</value></data>
+  <data name="Accent_Teal" xml:space="preserve"><value>青緑</value></data>
+  <data name="Accent_Violet" xml:space="preserve"><value>すみれ色</value></data>
+  <data name="Accent_Yellow" xml:space="preserve"><value>黄色</value></data>
+  <data name="App_Title" xml:space="preserve"><value>WPF テンプレート</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Button_No" xml:space="preserve"><value>いいえ</value></data>
+  <data name="Button_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Button_Yes" xml:space="preserve"><value>はい</value></data>
+  <data name="Exit_Message" xml:space="preserve"><value>アプリケーションを終了しますか？</value></data>
+  <data name="Exit_Title" xml:space="preserve"><value>終了の確認</value></data>
+  <data name="Language_English" xml:space="preserve"><value>英語</value></data>
+  <data name="Language_Japanese" xml:space="preserve"><value>日本語</value></data>
+  <data name="Menu_ApplicationSettings" xml:space="preserve"><value>アプリケーション設定...</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings_AccentColor" xml:space="preserve"><value>アクセントカラー</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>外観</value></data>
+  <data name="Settings_ImmediateApply" xml:space="preserve"><value>変更はすぐにアプリ全体へ反映されます。</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>表示言語</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>テーマ</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>アプリケーション設定</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>ライト</value></data>
 </root>

@@ -1,6 +1,7 @@
 ﻿using Prism.Ioc;
 using Prism.Services.Dialogs;
 using Prism.Unity;
+using ControlzEx.Theming;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -25,7 +26,17 @@ namespace WpfTemplate
         #region Event
         private void PrismApplication_Startup(object sender, StartupEventArgs e)
         {
+            var themeManager = ThemeManager.Current;
+            var settings = WpfTemplate.Properties.Settings.Default;
+            Service.LocalizationManager.Instance.SetLanguage(settings.Language);
+            var baseColorScheme = themeManager.BaseColors.Contains(settings.ThemeBaseColorScheme)
+                ? settings.ThemeBaseColorScheme
+                : "Light";
+            var colorScheme = themeManager.ColorSchemes.Contains(settings.ThemeColorScheme)
+                ? settings.ThemeColorScheme
+                : "Blue";
 
+            themeManager.ChangeTheme(Application.Current, baseColorScheme, colorScheme);
         }
 
         private void PrismApplication_Exit(object sender, ExitEventArgs e)
@@ -46,6 +57,7 @@ namespace WpfTemplate
 
             //ダイアログ登録
             containerRegistry.RegisterDialog<Views.Dialog.MessageDialog>();
+            containerRegistry.RegisterDialog<Views.SettingsView, ViewModels.SettingsViewModel>(nameof(Views.SettingsView));
         }
         #endregion
     }

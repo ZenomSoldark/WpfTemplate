@@ -22,7 +22,6 @@
         <DockPanel.Resources>
             <Style TargetType="Button" BasedOn="{StaticResource MahApps.Styles.Button}">
                 <Setter Property="Width" Value="75"/>
-                <Setter Property="FontSize" Value="16"/>
             </Style>
 
             <Style TargetType="Border">
@@ -61,7 +60,6 @@
         <TextBlock Text="{Binding Message}"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Center"
-                   Margin="20"
-                   FontSize="24"/>
+                   Margin="20"/>
     </DockPanel>
 </UserControl>

@@ -7,10 +7,11 @@
                  xmlns:bh="http://schemas.microsoft.com/xaml/behaviors"
                  xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                  xmlns:prism="http://prismlibrary.com/"
+                 xmlns:loc="clr-namespace:WpfTemplate.Service"
                  mc:Ignorable="d"
                  TitleCharacterCasing="Normal"
                  SaveWindowPosition="True"
-                 Title="MainWindow"
+                  Title="{Binding [App_Title], Source={x:Static loc:LocalizationManager.Instance}, Mode=OneWay}"
                  Height="450"
                  Width="800">
     <bh:Interaction.Triggers>
@@ -20,6 +21,18 @@
     </bh:Interaction.Triggers>
     
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0">
+            <MenuItem Header="{loc:Loc Menu_Settings}">
+                <MenuItem Header="{loc:Loc Menu_ApplicationSettings}"
+                          Command="{Binding OpenSettingsCommand}" />
+            </MenuItem>
+        </Menu>
+
+        <Grid Grid.Row="1" />
     </Grid>
 </mah:MetroWindow>

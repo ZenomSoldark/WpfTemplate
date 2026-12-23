@@ -15,7 +15,44 @@ namespace WpfTemplate.ViewModels
     /// </summary>
     public class MainWindowViewModel : BindableBase
     {
+        #region Field
+        private readonly IDialogService _DialogService;
+        #endregion
+
+        #region Constructor
+        /// <summary>
+        /// メイン画面のViewModelを初期化します。
+        /// </summary>
+        /// <param name="dialogService">ダイアログを表示するサービス。</param>
+        public MainWindowViewModel(IDialogService dialogService)
+        {
+            _DialogService = dialogService;
+        }
+        #endregion
+
         #region Command
+
+        #region OpenSettingsCommand
+        private DelegateCommand _OpenSettingsCommand;
+        /// <summary>
+        /// アプリケーション設定画面を開くコマンドを取得します。
+        /// </summary>
+        public DelegateCommand OpenSettingsCommand
+        {
+            get
+            {
+                if (_OpenSettingsCommand == null)
+                {
+                    _OpenSettingsCommand = new DelegateCommand(() =>
+                    {
+                        _DialogService.ShowDialog(nameof(Views.SettingsView), null, null);
+                    });
+                }
+
+                return _OpenSettingsCommand;
+            }
+        }
+        #endregion
 
         #region ConfirmCloseCommand
         private DelegateCommand<System.ComponentModel.CancelEventArgs> _ConfirmCloseCommand;
@@ -27,8 +64,8 @@ namespace WpfTemplate.ViewModels
                 {
                     _ConfirmCloseCommand = new DelegateCommand<System.ComponentModel.CancelEventArgs>((e) => 
                     {
-                        var title = "終了";
-                        var msg = "アプリケーションを終了しますか？";
+                        var title = LocalizationManager.Instance["Exit_Title"];
+                        var msg = LocalizationManager.Instance["Exit_Message"];
                         MessageDialogService.Instance.ShowModal(title, msg, System.Windows.MessageBoxButton.YesNo, (res) =>
                         {
                             if(res.Result != ButtonResult.Yes)

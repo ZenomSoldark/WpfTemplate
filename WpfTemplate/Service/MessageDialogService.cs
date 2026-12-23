@@ -28,10 +28,10 @@ namespace WpfTemplate.Service
         #endregion
 
         #region Property
-        public string YesText { get; set; } = "はい";
-        public string NoText { get; set; } = "いいえ";
-        public string OkText { get; set; } = "OK";
-        public string CancelText { get; set; } = "キャンセル";
+        public string YesText { get { return LocalizationManager.Instance["Button_Yes"]; } }
+        public string NoText { get { return LocalizationManager.Instance["Button_No"]; } }
+        public string OkText { get { return LocalizationManager.Instance["Button_OK"]; } }
+        public string CancelText { get { return LocalizationManager.Instance["Button_Cancel"]; } }
         #endregion
 
         #region Method
