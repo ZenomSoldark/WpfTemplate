@@ -6,6 +6,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Media;
 using WpfTemplate.Service;
 
 namespace WpfTemplate.ViewModels
@@ -31,8 +32,10 @@ namespace WpfTemplate.ViewModels
         public SettingsViewModel()
         {
             _ThemeManager = ThemeManager.Current;
+            var themesByColorScheme = _ThemeManager.Themes.ToLookup(theme => theme.ColorScheme);
             _AccentColorOptions = new ObservableCollection<AccentColorOption>(
-                _ThemeManager.ColorSchemes.Select(scheme => new AccentColorOption(scheme)));
+                _ThemeManager.ColorSchemes.Select(scheme => new AccentColorOption(
+                    scheme, themesByColorScheme[scheme].FirstOrDefault()?.ShowcaseBrush)));
             _SelectedBaseColorScheme = WpfTemplate.Properties.Settings.Default.ThemeBaseColorScheme;
             _SelectedAccentColorScheme = WpfTemplate.Properties.Settings.Default.ThemeColorScheme;
             _SelectedLanguage = WpfTemplate.Properties.Settings.Default.Language == "en" ? "en" : "ja";
@@ -207,7 +210,7 @@ namespace WpfTemplate.ViewModels
     }
 
     /// <summary>
-    /// アクセントカラーの内部名と表示名を保持します。
+    /// アクセントカラーの内部名、表示名、色見本を保持します。
     /// </summary>
     public class AccentColorOption : BindableBase
     {
@@ -220,9 +223,11 @@ namespace WpfTemplate.ViewModels
         /// アクセントカラー項目を作成します。
         /// </summary>
         /// <param name="scheme">MahApps.Metroのアクセントカラー名。</param>
-        public AccentColorOption(string scheme)
+        /// <param name="previewBrush">色見本を描画するブラシ。</param>
+        public AccentColorOption(string scheme, Brush previewBrush)
         {
             Scheme = scheme;
+            PreviewBrush = previewBrush;
             _DisplayName = GetLocalizedDisplayName();
         }
         #endregion
@@ -232,6 +237,11 @@ namespace WpfTemplate.ViewModels
         /// MahApps.Metroで使用するアクセントカラー名を取得します。
         /// </summary>
         public string Scheme { get; private set; }
+
+        /// <summary>
+        /// アクセントカラーの色見本を描画するブラシを取得します。
+        /// </summary>
+        public Brush PreviewBrush { get; }
 
         /// <summary>
         /// 現在の表示言語でのアクセントカラー名を取得します。
