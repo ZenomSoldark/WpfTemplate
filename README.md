@@ -27,10 +27,22 @@ Windows 向けの WPF デスクトップアプリを C# と .NET Framework 4.8.1
 
 ## テンプレートからアプリを作る
 
+### GitHub のテンプレートからリポジトリを作成する
+
 1. [GitHub のリポジトリページ](https://github.com/ZenomSoldark/WpfTemplate)で **Use this template → Create a new repository** を選び、新しいリポジトリを作成します。この方法では、その時点の既定ブランチ `main` のファイルから新しい履歴で始められます。特定の版のソースが必要な場合は [Releases](https://github.com/ZenomSoldark/WpfTemplate/releases) から取得できます。
 2. 作成したリポジトリをクローンして、Visual Studio で [`WpfTemplate.slnx`](WpfTemplate.slnx) を開きます。
-3. NuGet パッケージを復元します。自動で復元されない場合は、ソリューション エクスプローラーでソリューションを右クリックし、**NuGet パッケージの復元**を選びます。詳しくは [NuGet パッケージの復元](https://learn.microsoft.com/ja-jp/nuget/consume-packages/package-restore)を参照してください。
-4. 構成を `Debug`、プラットフォームを `x64` にして、`F5` で起動します。メイン画面の **設定 → アプリケーション設定...** から、外観と表示言語を変更できます。英語表示では **Settings → Application Settings...** です。
+
+### Visual Studio 2026 のプロジェクトテンプレートから作成する
+
+1. [v2.0.1 のリリース](https://github.com/ZenomSoldark/WpfTemplate/releases/tag/v2.0.1)の **Assets** から [WpfTemplate-v2.0.1-VisualStudio-ProjectTemplate.zip](https://github.com/ZenomSoldark/WpfTemplate/releases/download/v2.0.1/WpfTemplate-v2.0.1-VisualStudio-ProjectTemplate.zip) をダウンロードします。
+2. ZIP を展開せず、Visual Studio のユーザー プロジェクト テンプレート フォルダーにコピーします。Visual Studio 2026 の既定の場所は `ドキュメント\Visual Studio 18\Templates\ProjectTemplates` です。保存場所を変更している場合は、[Visual Studio のテンプレートの場所](https://learn.microsoft.com/ja-jp/visualstudio/ide/how-to-locate-and-organize-project-and-item-templates?view=visualstudio)を参照してください。
+3. Visual Studio 2026 の **新しいプロジェクトの作成** で **WPF Template v2.0.1** を検索して選びます。一覧に表示されない場合は、Visual Studio を開き直してください。
+4. プロジェクト名と保存先を指定し、**作成**を選びます。指定したプロジェクト名を基に、名前空間とアセンブリ名が設定されます。
+
+### 作成したアプリを起動する
+
+1. NuGet パッケージを復元します。自動で復元されない場合は、ソリューション エクスプローラーでソリューションを右クリックし、**NuGet パッケージの復元**を選びます。詳しくは [NuGet パッケージの復元](https://learn.microsoft.com/ja-jp/nuget/consume-packages/package-restore)を参照してください。
+2. 構成を `Debug`、プラットフォームを `x64` にして、`F5` で起動します。メイン画面の **設定 → アプリケーション設定...** から、外観と表示言語を変更できます。英語表示では **Settings → Application Settings...** です。
 
 ## プロジェクト構成
 
